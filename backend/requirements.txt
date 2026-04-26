@@ -1,0 +1,16 @@
+fastapi
+uvicorn
+motor
+python-dotenv
+pydantic[email]
+python-multipart
+python-jose[cryptography]
+passlib[bcrypt]
+google-cloud-storage
+google-generativeai
+opencv-python-headless
+imagehash
+Pillow
+ffmpeg-python
+reportlab
+Whbeautifulsoup4
