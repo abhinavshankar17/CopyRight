@@ -64,15 +64,16 @@ async def login(form_data: OAuth2PasswordRequestForm = Depends(), db: AsyncIOMot
 async def upload_official(
     file: UploadFile = File(...),
     title: str = Form(...),
-    owner: str = Form(...),
-    league: str = Form(...),
-    team: str = Form(...),
-    tags: str = Form(...),
-    event: str = Form(...),
+    owner: str = Form(""),
+    league: str = Form(""),
+    team: str = Form(""),
+    tags: str = Form(""),
+    event: str = Form(""),
     current_user: str = Depends(get_current_user),
     db: AsyncIOMotorDatabase = Depends(get_db)
 ):
-    media_type = "video" if file.content_type.startswith("video") else "image"
+    content_type = file.content_type or ""
+    media_type = "video" if content_type.startswith("video") else "image"
     
     # Save temporarily to compute hash
     with tempfile.NamedTemporaryFile(delete=False, suffix=f"_{file.filename}") as tmp:
